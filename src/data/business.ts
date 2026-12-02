@@ -18,7 +18,7 @@ export const PLACEHOLDER = /\{\{[A-Z_]+\}\}/;
 
 export const business = {
   /** International format, digits only, e.g. "60123456789". */
-  whatsappNumber: '60139391839',
+  whatsappNumber: '601127187389',
   address: 'Kemaman, Terengganu',
   /** Shown under the address; from the owner's launch post. */
   landmark: 'Berhadapan Nasi Ayam Cik Puan',
