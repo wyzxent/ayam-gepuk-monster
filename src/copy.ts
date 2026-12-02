@@ -208,6 +208,9 @@ export const copy = {
     mapTitle: 'Peta lokasi Ayam Gepuk Monster',
     addressLabel: 'Alamat',
     landmark: (near: string, waze: string) => `${near} · Waze: ${waze}`,
+    contactHeading: 'Hubungi kami',
+    chat: 'Chat di WhatsApp',
+    phoneLabel: 'WhatsApp / Telefon',
   },
 
   // §6.10 Footer

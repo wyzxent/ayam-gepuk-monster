@@ -6,6 +6,7 @@
 import { copy } from '../copy';
 import { business } from '../data/business';
 import { formatTime, localTime, statusAt } from '../order/hours';
+import { formatPhoneMY, whatsappUrl } from '../order/whatsapp';
 import { h } from './menuPanel';
 
 export function mapLinks(): { waze: string; google: string; embed: string } {
@@ -27,6 +28,13 @@ export function mountLocation(host: HTMLElement): void {
     { className: 'map-buttons' },
     h('a', { className: 'btn btn-secondary', href: links.waze, target: '_blank', rel: 'noopener' }, copy.location.waze),
     h('a', { className: 'btn btn-secondary', href: links.google, target: '_blank', rel: 'noopener' }, copy.location.googleMaps),
+  );
+
+  const contact = h(
+    'div',
+    { className: 'contact' },
+    h('p', { className: 'contact-phone' }, `${copy.location.phoneLabel}: `, h('a', { href: `tel:+${business.whatsappNumber}` }, formatPhoneMY(business.whatsappNumber))),
+    h('a', { className: 'btn btn-chat', href: whatsappUrl(business.whatsappNumber), target: '_blank', rel: 'noopener' }, copy.location.chat),
   );
 
   const load = h('button', { type: 'button', className: 'btn btn-primary' }, copy.location.loadMap);
@@ -54,7 +62,7 @@ export function mountLocation(host: HTMLElement): void {
   }
 
   host.replaceChildren(
-    h('div', { className: 'loc-info' }, badge, address, buttons, h('h3', {}, copy.location.hoursHeading), table),
+    h('div', { className: 'loc-info' }, badge, address, buttons, h('h3', {}, copy.location.contactHeading), contact, h('h3', {}, copy.location.hoursHeading), table),
     map,
   );
 

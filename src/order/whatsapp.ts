@@ -52,6 +52,18 @@ export function whatsappUrl(number: string, text?: string): string {
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
 
+/**
+ * Show a Malaysian number the way locals write it: "60139391839" → "013-939 1839",
+ * "601112345678" → "011-1234 5678". Anything else comes back as plain digits.
+ */
+export function formatPhoneMY(number: string): string {
+  const d = number.replace(/\D/g, '');
+  const local = d.startsWith('60') ? `0${d.slice(2)}` : d;
+  if (/^01\d{8}$/.test(local)) return `${local.slice(0, 3)}-${local.slice(3, 6)} ${local.slice(6)}`;
+  if (/^01\d{9}$/.test(local)) return `${local.slice(0, 3)}-${local.slice(3, 7)} ${local.slice(7)}`;
+  return local;
+}
+
 /** Collapse whitespace and cap length so a pasted essay can't bloat the URL. */
 function oneLine(s: string, max = 200): string {
   return s.replace(/\s+/g, ' ').trim().slice(0, max);

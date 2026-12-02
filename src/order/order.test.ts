@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getSet } from '../data/menu';
 import { Cart, Selection } from './cart';
 import { formatTime, localTime, statusAt } from './hours';
-import { buildMessage, validateOrder, whatsappUrl } from './whatsapp';
+import { buildMessage, formatPhoneMY, validateOrder, whatsappUrl } from './whatsapp';
 import type { WeeklyHours } from '../data/business';
 
 describe('cart', () => {
@@ -68,6 +68,12 @@ describe('WhatsApp message (§6.8)', () => {
   it('builds an encoded wa.me link', () => {
     expect(whatsappUrl('+60 12-345 6789', 'a & b\nc')).toBe('https://wa.me/60123456789?text=a%20%26%20b%0Ac');
     expect(whatsappUrl('60123456789')).toBe('https://wa.me/60123456789');
+  });
+
+  it('formats Malaysian mobile numbers for display', () => {
+    expect(formatPhoneMY('60139391839')).toBe('013-939 1839');
+    expect(formatPhoneMY('+60 11-1234 5678')).toBe('011-1234 5678');
+    expect(formatPhoneMY('6531234567')).toBe('6531234567');
   });
 
   it('validates name and empty cart', () => {
