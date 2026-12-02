@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%copy:meta.title%</title>
+    <meta name="description" content="%copy:meta.description%" />
+    <meta name="theme-color" content="#0E0B0A" />
+    <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/brand/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:title" content="%copy:meta.title%" />
+    <meta property="og:description" content="%copy:meta.description%" />
+    <meta property="og:image" content="https://%business:domain%/brand/og-1200x630.jpg" />
+    <meta property="og:url" content="https://%business:domain%/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://%business:domain%/" />
+    <link rel="preload" as="image" href="/stills/hero-1600.webp" imagesrcset="/stills/hero-960.webp 960w, /stills/hero-1600.webp 1600w, /stills/hero-2400.webp 2400w" imagesizes="100vw" fetchpriority="high" type="image/webp" />
+    <script>document.documentElement.classList.add('js');</script>
+    <!--jsonld-->
+  </head>
+  <body>
+    <a class="skip-link" href="#menu">%copy:nav.skipLink%</a>
+
+    <header class="nav">
+      <a class="nav-logo" href="#cerita">
+        <img src="/brand/logo-nav.webp" width="168" height="208" alt="%copy:brand.logoAlt%" />
+      </a>
+      <!-- Inline row on wide landscape; a drop-down panel behind the hamburger when stacked. -->
+      <nav id="nav-menu" class="nav-menu" aria-label="%copy:nav.label%">
+        <ul class="nav-links">
+          <li><a href="#cerita">%copy:nav.links.story%</a></li>
+          <li><a href="#menu">%copy:nav.links.menu%</a></li>
+          <li><a href="#order">%copy:nav.links.order%</a></li>
+          <li><a href="#lokasi">%copy:nav.links.location%</a></li>
+        </ul>
+        <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false">%copy:nav.soundOff%</button>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-order" href="#order" data-jump="order">%copy:nav.orderButton%<span id="nav-badge" class="badge" hidden></span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="%copy:nav.menuOpen%">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <!-- Poster / scene stills: first paint (LCP-safe), fallback journey (§7.4, §8.3). -->
+    <div id="stills" class="stills" aria-hidden="true">
+      <div class="still is-front">
+        <picture>
+          <source type="image/avif" srcset="/stills/hero-960.avif 960w, /stills/hero-1600.avif 1600w, /stills/hero-2400.avif 2400w" sizes="100vw" />
+          <source type="image/webp" srcset="/stills/hero-960.webp 960w, /stills/hero-1600.webp 1600w, /stills/hero-2400.webp 2400w" sizes="100vw" />
+          <img src="/stills/hero-1600.webp" alt="" fetchpriority="high" decoding="async" />
+        </picture>
+      </div>
+    </div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <div id="loader" class="loader" role="status">
+      <p>%copy:loader.text%</p>
+      <p id="loader-progress" class="loader-progress"></p>
+    </div>
+    <div id="fade" class="fade" aria-hidden="true"></div>
+    <a id="tray-button" class="btn btn-primary tray-button" href="#order" hidden></a>
+
+    <main id="main">
+      <!-- Story: 860vh desktop / 602vh mobile of scroll (A4). Text layer is sticky; data-vh = in-start in-end out-start out-end. -->
+      <section id="cerita" class="story">
+        <div class="story-layer">
+          <div class="hero">
+            <a id="returning-chip" class="chip-return" href="#menu" data-jump="menu" data-vh="0 0 80 120" hidden>%copy:returningChip%</a>
+            <p class="eyebrow" data-vh="0 0 0 40">%copy:hero.eyebrow%</p>
+            <img class="hero-logo" data-vh="0 0 0 40" src="/brand/logo-512.webp" width="414" height="512" alt="%copy:brand.logoAlt%" decoding="async" />
+            <h1 id="hero-h1" class="display" data-vh="0 0 80 120" data-blur>%copy:hero.h1%</h1>
+            <p class="lede" data-vh="0 0 0 40">%copy:hero.sub%</p>
+            <p class="hero-hours" data-vh="0 0 0 40">%copy:hero.hours%</p>
+            <div class="actions" data-vh="0 0 0 40">
+              <button class="btn btn-primary" type="button" data-jump-vh="180">%copy:hero.primary%</button>
+              <button class="btn btn-secondary" type="button" data-jump="menu">%copy:hero.secondary%</button>
+            </div>
+            <p class="cue" data-vh="0 0 0 40">%copy:hero.scrollCue%</p>
+          </div>
+
+          <!-- Story beats are comic speech bubbles; the tail points at the speaker. -->
+          <div class="beat beat-bubble at-rooster" data-vh="180 205 240 260">
+            <p class="bubble tail-down-right">%copy:transformation.bubbleWake%</p>
+          </div>
+          <div class="beat beat-bubble at-rooster" data-vh="265 280 300 310">
+            <p class="bubble bubble-shout">%copy:transformation.bubbleHot%</p>
+          </div>
+          <div class="beat beat-bubble at-monster-rise" data-vh="345 362 405 420">
+            <p class="bubble bubble-shout tail-right">%copy:transformation.bubbleRise%</p>
+          </div>
+          <div class="beat beat-dream" data-vh="352 372 405 420">
+            <div class="dream">
+              <picture>
+                <source srcset="food/ayam-A-480.avif" type="image/avif" />
+                <img src="food/ayam-A-480.webp" alt="%copy:transformation.dreamAlt%" width="480" height="360" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <span class="dream-puff p1"></span><span class="dream-puff p2"></span><span class="dream-puff p3"></span>
+          </div>
+
+          <div class="beat beat-bubble at-walk" data-vh="440 455 485 500">
+            <p class="bubble tail-down-right">%copy:kampung.bubbles.0%</p>
+          </div>
+          <div class="beat beat-bubble at-walk" data-vh="500 515 545 560">
+            <p class="bubble tail-down-right">%copy:kampung.bubbles.1%</p>
+          </div>
+          <div class="beat beat-bubble at-walk" data-vh="560 575 605 620">
+            <p class="bubble tail-down-right">%copy:kampung.bubbles.2%</p>
+          </div>
+          <div class="beat beat-bubble at-walk" data-vh="620 635 665 680">
+            <p class="bubble tail-down-right">%copy:kampung.bubbles.3%</p>
+          </div>
+
+          <div class="beat beat-bubble at-dapur" data-vh="740 765 830 860">
+            <p class="bubble tail-left">%copy:dapur.bubble%</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="section section-menu" aria-labelledby="menu-h2">
+        <div class="board">
+          <p class="sticker">%copy:menu.badge%</p>
+          <!-- Everything needed to pick and add a set fits in one viewport (desktop). -->
+          <div class="board-fit">
+            <p class="label">%copy:menu.label%</p>
+            <h2 id="menu-h2" class="display">%copy:menu.h2%</h2>
+            <p class="lede">%copy:menu.sub%</p>
+            <div id="menu-app" class="menu-app"></div>
+            <a class="order-bubble" href="#order">%copy:menu.orderBubble%</a>
+          </div>
+          <details class="all-prices" open>
+            <summary>%copy:menu.allPrices%</summary>
+            <div id="menu-table"><!--menu-table--></div>
+          </details>
+          <p class="fine">%copy:menu.priceNote%</p>
+        </div>
+      </section>
+
+      <section id="order" class="section section-order" aria-labelledby="order-h2">
+        <div class="panel">
+          <p class="label">%copy:order.label%</p>
+          <h2 id="order-h2" class="display">%copy:order.h2%</h2>
+          <div id="order-app" class="order-app">
+            <noscript>
+              <p><a class="btn btn-primary" href="https://wa.me/%business:whatsappNumber%">%copy:order.noJs%</a></p>
+            </noscript>
+          </div>
+        </div>
+      </section>
+
+      <section id="lokasi" class="section section-lokasi" aria-labelledby="lokasi-h2">
+        <div class="panel">
+          <h2 id="lokasi-h2" class="display">%copy:location.h2%</h2>
+          <div id="lokasi-app" class="lokasi-app">
+            <address>%business:address%</address>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="footer">
+      <p class="tagline display">%copy:footer.tagline%</p>
+      <div class="footer-cols">
+        <div>
+          <h3>%copy:footer.colStory.heading%</h3>
+          <ul>
+            <li><a href="#cerita" data-jump-vh="180">%copy:footer.colStory.items.0%</a></li>
+            <li><a href="#cerita" data-jump-vh="345">%copy:footer.colStory.items.1%</a></li>
+            <li><a href="#cerita" data-jump-vh="440">%copy:footer.colStory.items.2%</a></li>
+            <li><a href="#cerita" data-jump-vh="740">%copy:footer.colStory.items.3%</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>%copy:footer.colMenu.heading%</h3>
+          <ul>
+            <li><a href="#menu">%copy:footer.colMenu.items.0%</a></li>
+            <li><a href="#menu">%copy:footer.colMenu.items.1%</a></li>
+            <li><a href="#menu">%copy:footer.colMenu.items.2%</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>%copy:footer.colSocial.heading%</h3>
+          <ul>
+            <li><a href="%business:social.tiktok%" target="_blank" rel="noopener">%copy:footer.colSocial.items.0%</a></li>
+            <li><a href="%business:social.instagram%" target="_blank" rel="noopener">%copy:footer.colSocial.items.1%</a></li>
+            <li><a href="%business:social.facebook%" target="_blank" rel="noopener">%copy:footer.colSocial.items.2%</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-actions">
+        <button class="btn btn-secondary" type="button" data-jump-vh="0" data-jump-duration="3.5">%copy:footer.replay%</button>
+        <button id="lite-toggle" class="btn btn-secondary" type="button" aria-pressed="false">%copy:footer.liteMode%</button>
+      </div>
+      <p class="fine credits"><a href="/CREDITS.md">%copy:footer.credits%</a></p>
+      <p class="fine">%copy:footer.legal%</p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

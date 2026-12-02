@@ -1,0 +1,4 @@
+# Source art (Blender files, concept renders) is not needed to build the site.
+art/
+test-results/
+licenses/

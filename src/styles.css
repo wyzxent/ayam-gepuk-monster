@@ -1,0 +1,847 @@
+/* Ayam Gepuk Monster — base styles (SPEC §10). Layout for menu/order panels arrives in M4/M5. */
+@import '@fontsource/bangers/latin-400.css';
+@import '@fontsource/lilita-one/latin-400.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+
+:root {
+  --arang: #0e0b0a;
+  --night: #0f1a2b;
+  --comb: #d7261e;
+  --sambal: #e43a1f;
+  --berapi: #ff7a1a;
+  --yellow: #ffc21a;
+  --nasi: #f6f1e7;
+  --tab-ayam: #d7261e;
+  --tab-talapia: #1e6fb8;
+  --tab-keli: #2f8a3e;
+
+  --font-display: 'Bangers', 'Impact', sans-serif;
+  --font-chunky: 'Lilita One', 'Arial Black', sans-serif;
+  --font-body: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+
+  /* Story length in vh (A4): 860 desktop, 0.7× on mobile. */
+  --story-vh: 860;
+  --nav-h: 64px;
+}
+@media (max-width: 768px), (pointer: coarse) {
+  :root {
+    --story-vh: 602;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--arang);
+  color: var(--nasi);
+  font-family: var(--font-body);
+  -webkit-text-size-adjust: 100%;
+}
+/* Lenis recommended base styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--berapi);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--yellow);
+  color: var(--arang);
+  font-family: var(--font-chunky);
+  border-radius: 8px;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ── Type ─────────────────────────────────────────────────────────────── */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  margin: 0;
+  /* 2px dark stroke echoing the logo outlines (§10), never pure #FFF on bloom */
+  -webkit-text-stroke: 2px var(--arang);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 18px rgb(0 0 0 / 0.55);
+}
+h1.display {
+  /* Width- and height-led: a short landscape window no longer gets a wall of H1. */
+  font-size: clamp(2.4rem, min(6.5vw, 8svh), 6rem);
+}
+h2.display {
+  font-size: clamp(2.4rem, 5.5vw, 5rem);
+}
+h3.display {
+  font-size: clamp(2rem, 4.2vw, 3.8rem);
+}
+.label,
+.index,
+.eyebrow {
+  font-family: var(--font-chunky);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin: 0 0 0.6rem;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 0.6);
+}
+.lede,
+.line,
+.cue {
+  max-width: 34rem;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  margin: 1rem 0 0;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.7);
+}
+.line {
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-weight: 700;
+}
+.fine {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+/* ── Buttons (§10) ────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.8rem 1.4rem;
+  border-radius: 12px;
+  font-family: var(--font-chunky);
+  font-size: 1.05rem;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.btn-primary {
+  background: var(--yellow);
+  color: var(--arang);
+  border: 0;
+  box-shadow: 0 3px 0 var(--arang);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--nasi);
+  border: 2px solid currentColor;
+}
+.btn-sm {
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+}
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-2px) rotate(-1deg);
+  }
+}
+
+/* ── Nav ──────────────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
+}
+.nav-logo {
+  display: block;
+  /* A sticker badge that hangs below the bar: bigger than the bar allows. */
+  align-self: flex-start;
+  height: clamp(76px, 6vw + 40px, 100px);
+  margin-top: 6px;
+}
+.nav-logo img {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+.nav-menu {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  color: var(--nasi);
+  text-decoration: none;
+  font-weight: 600;
+}
+.nav-toggle {
+  display: none;
+}
+/* Hamburger: narrow or portrait. The links drop down as a full-width panel. */
+@media (max-width: 900px), (orientation: portrait) {
+  .nav-order {
+    margin-left: auto;
+  }
+  .nav-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-right: -8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--nasi);
+    cursor: pointer;
+  }
+  .nav-toggle-bars,
+  .nav-toggle-bars::before,
+  .nav-toggle-bars::after {
+    display: block;
+    width: 24px;
+    height: 3px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .nav-toggle-bars {
+    position: relative;
+  }
+  .nav-toggle-bars::before,
+  .nav-toggle-bars::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .nav-toggle-bars::before {
+    top: -8px;
+  }
+  .nav-toggle-bars::after {
+    top: 8px;
+  }
+  .nav.is-open .nav-toggle-bars {
+    background: transparent;
+  }
+  .nav.is-open .nav-toggle-bars::before {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .nav.is-open .nav-toggle-bars::after {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+  header.nav.is-open {
+    background: var(--arang); /* outranks .is-frosted so bar + panel match */
+  }
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.25rem clamp(1rem, 3vw, 2.5rem) 1.25rem;
+    background: var(--arang);
+    border-bottom: 3px solid var(--yellow);
+    box-shadow: 0 18px 30px rgb(0 0 0 / 0.45);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+  .nav.is-open .nav-menu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .nav-links {
+    flex-direction: column;
+    gap: 0;
+  }
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    font-family: var(--font-chunky);
+    font-weight: 400;
+    font-size: clamp(1.35rem, 4.5vw, 2rem);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .nav-menu .sound-toggle {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+    padding: 0;
+    font-size: clamp(1rem, 2.6vw, 1.3rem);
+  }
+}
+@media (pointer: coarse) {
+  .btn-sm {
+    min-height: 44px; /* touch targets (§8.1) */
+  }
+}
+
+/* ── Canvas, loader, fade ─────────────────────────────────────────────── */
+#gl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease; /* live 3D cross-fades in (§7.4) */
+}
+#gl.is-ready {
+  opacity: 1;
+}
+.no-webgl #gl {
+  display: none;
+}
+/* A small status pill, never a cover: the HTML headline is the LCP element
+   and the menu must be usable while 3D loads (§7.4). */
+.loader {
+  position: fixed;
+  left: 50%;
+  bottom: 5.5rem;
+  z-index: 80;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  transform: translateX(-50%);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgb(14 11 10 / 0.8);
+  font-family: var(--font-chunky);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+.loader p {
+  margin: 0;
+}
+.loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+}
+.loader-progress {
+  color: var(--yellow);
+  margin: 0;
+}
+.fade {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ── Story ────────────────────────────────────────────────────────────── */
+main {
+  position: relative;
+  z-index: 1;
+}
+.story {
+  position: relative;
+  /* scroll distance = --story-vh; +100svh for the sticky viewport itself */
+  height: calc(var(--story-vh) * 1vh + 100vh);
+  height: calc(var(--story-vh) * 1svh + 100svh);
+}
+.story-layer {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+.story-layer .btn {
+  pointer-events: auto;
+}
+.hero {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* bottom: room for the absolutely placed scroll cue */
+  padding: var(--nav-h) 1.5rem 4rem;
+  /* safe: if the stack is ever taller than the screen, keep its top (chip,
+     eyebrow) clear of the nav rather than overflowing both ways */
+  justify-content: safe center;
+}
+.hero .lede {
+  margin-inline: auto;
+}
+/* Brand logo between the eyebrow and the H1; height-led so short screens
+   keep room for the buttons. */
+.hero-logo {
+  display: block;
+  height: clamp(88px, 18svh, 260px);
+  width: auto;
+  margin: 0.2rem auto 0.7rem;
+}
+@media (orientation: landscape) {
+  .hero-logo {
+    height: clamp(80px, 21svh, 240px); /* bigger than the H1's two lines read */
+  }
+  .hero .lede {
+    max-width: 44rem; /* 3 lines instead of 4: height is the tight side */
+  }
+}
+/* Narrow phones: clear the hanging nav badge; chip and eyebrow on one line each. */
+@media (max-width: 480px) {
+  .hero {
+    padding-top: calc(var(--nav-h) + 1.5rem);
+  }
+  .hero .chip-return {
+    font-size: 0.8rem;
+    padding-inline: 0.85rem;
+    margin-bottom: 0.6rem;
+    white-space: nowrap;
+  }
+  .hero .eyebrow {
+    font-size: 0.8rem;
+  }
+}
+/* Short screens: no scroll cue (it would sit on the buttons), tighter stack. */
+@media (max-height: 700px) {
+  .hero {
+    padding-bottom: 1rem;
+  }
+  .hero .cue {
+    display: none;
+  }
+  .hero-logo {
+    margin-bottom: 0.5rem;
+  }
+  .hero .lede {
+    margin-top: 0.7rem;
+    font-size: 0.95rem;
+  }
+  .hero .actions {
+    margin-top: 1.1rem;
+  }
+}
+.hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+.hero .cue {
+  position: absolute;
+  bottom: 2rem;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+.hero-hours {
+  display: inline-block;
+  margin: 0.9rem 0 0;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(14 11 10 / 0.6);
+  border: 1px solid rgb(255 194 26 / 0.5);
+  color: var(--yellow);
+  font-family: var(--font-chunky);
+  font-size: 0.9rem;
+  text-wrap: balance;
+}
+@media (max-width: 480px) {
+  /* Wraps to two lines on phones; a full pill radius turns that into a lopsided oval. */
+  .hero-hours {
+    border-radius: 14px;
+    font-size: 0.85rem;
+  }
+}
+.landmark {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+#hero-h1 {
+  max-width: 14ch;
+  transform-origin: 50% 60%;
+}
+.beat {
+  position: absolute;
+  inset: auto auto 14vh clamp(1.25rem, 6vw, 6rem);
+  max-width: min(40rem, 88vw);
+}
+/* ── Comic speech bubbles (story beats) ──────────────────────────────── */
+.beat-bubble {
+  max-width: min(26rem, 82vw);
+}
+/* Placement: near each shot's speaker, tail pointing at them. */
+/* Ends left of centre (left of the rooster's head), but never past the screen
+   edge: "50% − 118% of its width" ran off the left below ~980px wide. */
+.beat-bubble.at-rooster {
+  inset: 16vh auto auto max(1.25rem, 50% - 1.18 * min(26rem, 82vw));
+  max-width: min(26rem, 44vw);
+}
+.beat-bubble.at-monster-rise {
+  inset: 14vh auto auto clamp(1.25rem, 6vw, 6rem);
+}
+.beat-bubble.at-walk {
+  inset: 14vh auto auto clamp(1.25rem, 8vw, 8rem);
+}
+.beat-bubble.at-dapur {
+  inset: 12vh auto auto 44vw;
+}
+.bubble {
+  --ink: var(--arang);
+  position: relative;
+  margin: 0;
+  /* A true ellipse; the padding keeps the text inside its curve. */
+  padding: 1.9rem 3.4rem 2rem;
+  background: #fffdf4;
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 2.1rem);
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-transform: uppercase;
+  box-shadow: 6px 7px 0 rgb(0 0 0 / 0.45);
+}
+/* Tail: an outlined triangle (border) with a fill triangle on top. */
+.bubble::before,
+.bubble::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 0 solid transparent;
+}
+.tail-down-right::before {
+  bottom: -26px;
+  right: 30%;
+  border-width: 34px 0 0 34px;
+  border-color: var(--ink) transparent transparent transparent;
+  transform: skewX(-25deg);
+}
+.tail-down-right::after {
+  bottom: -16px;
+  right: calc(30% + 6px);
+  border-width: 25px 0 0 24px;
+  border-color: #fffdf4 transparent transparent transparent;
+  transform: skewX(-25deg);
+}
+.tail-right::before {
+  right: -38px;
+  top: 52%;
+  border-width: 16px 0 16px 40px;
+  border-color: transparent transparent transparent var(--ink);
+}
+.tail-right::after {
+  right: -26px;
+  top: calc(52% + 6px);
+  border-width: 10px 0 10px 28px;
+  border-color: transparent transparent transparent #fffdf4;
+}
+.tail-left::before {
+  left: -38px;
+  top: 55%;
+  border-width: 16px 40px 16px 0;
+  border-color: transparent var(--ink) transparent transparent;
+}
+.tail-left::after {
+  left: -26px;
+  top: calc(55% + 6px);
+  border-width: 10px 28px 10px 0;
+  border-color: transparent #fffdf4 transparent transparent;
+}
+/* Shout: yellow, jagged burst edge, a bit bigger. */
+.bubble-shout {
+  background: var(--yellow);
+  border-radius: 1.4rem;
+  font-size: clamp(1.6rem, 3vw, 2.7rem);
+  rotate: -2deg;
+  border-width: 5px;
+}
+.bubble-shout::after {
+  border-left-color: var(--yellow);
+  border-top-color: var(--yellow);
+}
+.bubble-shout.tail-right::after {
+  border-color: transparent transparent transparent var(--yellow);
+}
+/* Thought bubble: the dish the Monster imagines, with puffs trailing to his head. */
+.beat-dream {
+  inset: 9vh clamp(1.25rem, 8vw, 9rem) auto auto;
+  width: min(19rem, 38vw);
+}
+.dream {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: 0.8rem;
+  background: #fffdf4;
+  border: 4px solid var(--arang);
+  border-radius: 46% 54% 50% 50% / 55% 48% 52% 45%;
+  box-shadow:
+    0 0 0 6px rgb(255 253 244 / 0.25),
+    6px 7px 0 rgb(0 0 0 / 0.45);
+  overflow: hidden;
+}
+.dream img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 46% 54% 50% 50% / 55% 48% 52% 45%;
+}
+.dream-puff {
+  position: absolute;
+  background: #fffdf4;
+  border: 3px solid var(--arang);
+  border-radius: 50%;
+}
+.dream-puff.p1 {
+  width: 30px;
+  height: 24px;
+  left: 18%;
+  bottom: -30px;
+}
+.dream-puff.p2 {
+  width: 20px;
+  height: 16px;
+  left: 9%;
+  bottom: -56px;
+}
+.dream-puff.p3 {
+  width: 12px;
+  height: 10px;
+  left: 2%;
+  bottom: -76px;
+}
+/* Beats start hidden; the timeline owns their visibility (data-vh). */
+html.js .beat [data-vh],
+html.js .beat[data-vh] {
+  visibility: hidden;
+}
+/* Stacked layout (narrow or portrait): matches STACKED_QUERY in core/tier.ts. */
+@media (max-width: 768px), (orientation: portrait) {
+  /* Text pinned to the lower third over a dark scrim (§8.1). */
+  .beat {
+    inset: auto 1rem 8svh;
+  }
+  /* Bubbles sit in the lower half, under the 3D character, centred and
+     capped so a wide portrait screen gets a rounder bubble, not a strip. */
+  .beat.beat-bubble {
+    inset: auto clamp(1rem, 4vw, 3rem) 22svh;
+    translate: none;
+    max-width: none;
+    display: flex;
+    justify-content: center;
+  }
+  /* Type scales with the screen width so it keeps its proportion. */
+  .bubble {
+    font-size: clamp(1.3rem, 0.55rem + 3.4vw, 2.5rem);
+    padding: 1.1em 1.9em 1.15em;
+    max-width: 19em;
+  }
+  .bubble-shout {
+    font-size: clamp(1.5rem, 0.6rem + 4vw, 2.9rem);
+  }
+  /* Speaker is above the bubble on mobile: every tail points up. */
+  .beat-bubble .bubble::before,
+  .beat-bubble .bubble::after {
+    inset: auto auto auto 50%;
+    transform: none;
+    border-color: transparent;
+    border-style: solid;
+  }
+  .beat-bubble .bubble::before {
+    top: -34px;
+    margin-left: -16px;
+    border-width: 0 16px 34px;
+    border-bottom-color: var(--arang);
+  }
+  .beat-bubble .bubble::after {
+    top: -22px;
+    margin-left: -10px;
+    border-width: 0 10px 24px;
+    border-bottom-color: #fffdf4;
+  }
+  .beat-bubble .bubble-shout::after {
+    border-bottom-color: var(--yellow);
+  }
+  .beat.beat-dream {
+    inset: 12svh 1rem auto auto;
+    width: 42vw;
+  }
+  .lede {
+    font-size: clamp(1rem, 0.7rem + 1.4vw, 1.45rem);
+  }
+  .story-layer::after {
+    content: '';
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(transparent, rgb(14 11 10 / 0.7));
+    z-index: -1;
+  }
+}
+
+/* ── Sections after the story ─────────────────────────────────────────── */
+.section {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + 3rem) clamp(1.25rem, 5vw, 4rem) 4rem;
+}
+.section-menu {
+  display: flex;
+  justify-content: flex-end;
+}
+.board {
+  width: min(440px, 100%);
+  padding: 1.75rem;
+  border-radius: 18px;
+  background: rgb(14 11 10 / 0.88);
+  border: 2px solid rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(6px);
+  position: relative;
+}
+.sticker {
+  position: absolute;
+  top: -14px;
+  right: 18px;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  background: var(--yellow);
+  color: var(--arang);
+  font-family: var(--font-chunky);
+  font-size: 0.85rem;
+  border-radius: 6px;
+  transform: rotate(3deg);
+}
+.included {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+.menu-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.85em; /* em: scales with the stacked board's type */
+}
+.menu-table caption {
+  text-align: left;
+  font-family: var(--font-chunky);
+  margin-bottom: 0.5rem;
+}
+.menu-table th,
+.menu-table td {
+  padding: 0.45rem 0.35rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  vertical-align: top;
+  text-align: left;
+}
+.menu-table thead th {
+  font-family: var(--font-chunky);
+  font-weight: 400;
+  border-bottom: 3px solid;
+}
+.menu-table thead th[data-protein='ayam'] {
+  border-color: var(--tab-ayam);
+}
+.menu-table thead th[data-protein='talapia'] {
+  border-color: var(--tab-talapia);
+}
+.menu-table thead th[data-protein='keli'] {
+  border-color: var(--tab-keli);
+}
+.menu-table thead th[data-protein] {
+  text-align: right;
+}
+.menu-table tbody th {
+  font-family: var(--font-chunky);
+  font-weight: 400;
+}
+/* "Telur", "Kangkung Crispy"…: one line under the set code, shared by the row. */
+.menu-addon {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.94em;
+  opacity: 0.7;
+}
+.menu-table .menu-price {
+  font-family: var(--font-chunky);
+  font-size: 1.1em;
+  color: var(--yellow);
+  text-align: right;
+  white-space: nowrap;
+}
+/* Stacked menu: sizing lives in ui.css ("Stacked menu"). */
+
+/* Canvas dims under Order/Lokasi (§3.1 row 6+). */
+.section-order,
+.section-lokasi {
+  background: linear-gradient(rgb(14 11 10 / 0), rgb(14 11 10 / 0.82) 18%, rgb(14 11 10 / 0.92));
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+  background: var(--arang);
+  padding: 4rem clamp(1.25rem, 5vw, 4rem) 3rem;
+}
+.tagline {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+.footer-cols h3 {
+  font-family: var(--font-chunky);
+  font-weight: 400;
+  color: var(--yellow);
+}
+.footer-cols ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  line-height: 2;
+}
+.footer a {
+  color: var(--nasi);
+}

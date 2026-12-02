@@ -1,0 +1,991 @@
+/* UI for M2–M7: HUD, menu panel, order, lokasi, stills, fallback, reduced motion (SPEC §3.2, §5.4, §6.8–6.9, §8). */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Nav: frosted from 120vh (§3.2), sound toggle, order badge */
+.nav {
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+.nav.is-frosted {
+  background: rgb(14 11 10 / 0.72);
+  backdrop-filter: blur(10px);
+}
+.sound-toggle {
+  background: none;
+  border: 0;
+  color: var(--nasi);
+  font: 600 0.9rem var(--font-body);
+  cursor: pointer;
+  min-height: 44px;
+  opacity: 0.85;
+}
+.nav-order {
+  position: relative;
+}
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--comb);
+  color: var(--nasi);
+  font-size: 0.8rem;
+  line-height: 22px;
+  text-align: center;
+}
+
+
+/* Stills: poster first paint, reduced-motion dip, fallback journey */
+.stills {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--night);
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+.stills.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+.still {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.still.is-front {
+  opacity: 1;
+}
+.still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.is-fallback .still.is-front img {
+  animation: kenburns 14s ease-in-out infinite alternate; /* §8.3 */
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+  to {
+    transform: scale(1.08) translate(-1.5%, -1%);
+  }
+}
+.is-fallback #gl {
+  display: none;
+}
+#gl.is-dip {
+  animation: dip 0.5s ease;
+}
+@keyframes dip {
+  40% {
+    opacity: 0.2;
+  }
+}
+
+/* Returning-visitor chip (A18). In the hero's flow, above the eyebrow: pinned
+   absolutely, the centred hero content slid up underneath it. */
+.chip-return {
+  margin-bottom: 1rem;
+  pointer-events: auto;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: rgb(14 11 10 / 0.75);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  color: var(--yellow);
+  font-family: var(--font-chunky);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.chip-return[hidden] {
+  display: none;
+}
+
+/* Chapter rail (desktop) + progress bar (mobile), §3.2 */
+.rail {
+  position: fixed;
+  right: 1.25rem;
+  top: 50%;
+  z-index: 40;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  transition: opacity 0.3s ease;
+}
+.rail.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.rail-track {
+  position: absolute;
+  right: 5px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgb(255 255 255 / 0.15);
+}
+.rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--yellow);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.rail-tick {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--nasi);
+  font: 600 0.75rem var(--font-body);
+  min-height: 24px;
+  padding: 0 0 0 0.5rem;
+}
+.rail-tick::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--nasi);
+  background: var(--arang);
+}
+.rail-tick[aria-current]::after {
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+.rail-label {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  text-shadow: 0 1px 6px #000;
+}
+.rail:hover .rail-label,
+.rail-tick:focus-visible .rail-label,
+.rail-tick[aria-current] .rail-label {
+  opacity: 1;
+}
+.progress-bar {
+  display: none;
+}
+@media (max-width: 768px), (pointer: coarse) {
+  .rail {
+    display: none;
+  }
+  .progress-bar {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    height: 2px;
+    z-index: 60;
+  }
+  .progress-bar span {
+    display: block;
+    height: 100%;
+    background: var(--yellow);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+}
+
+/* Meter Pedas (§3.2): bottom-left, 260–420vh */
+.meter {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  background: rgb(14 11 10 / 0.7);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+.meter.is-on {
+  opacity: 1;
+  transform: none;
+}
+.meter-chilis {
+  display: flex;
+  gap: 0.25rem;
+}
+.chili svg {
+  width: 26px;
+  height: 26px;
+  fill: rgb(255 255 255 / 0.18);
+  transition: fill 0.15s ease, transform 0.15s ease;
+}
+.chili.is-lit svg {
+  fill: var(--sambal);
+  transform: scale(1.1);
+}
+.meter-label {
+  font-family: var(--font-chunky);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--yellow);
+}
+.meter.is-berapi .meter-label {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--berapi);
+  animation: flicker 0.35s steps(2) infinite;
+}
+@keyframes flicker {
+  50% {
+    color: var(--yellow);
+  }
+}
+
+/* Toast, onomatopoeia, plate fly, tray button */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 5.5rem;
+  z-index: 70;
+  transform: translateX(-50%);
+  padding: 0.7rem 1.1rem;
+  border-radius: 12px;
+  background: var(--nasi);
+  color: var(--arang);
+  font-family: var(--font-chunky);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.pops {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pop {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: var(--yellow);
+  -webkit-text-stroke: 3px var(--comb);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--arang);
+}
+.plate-fly {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 75;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--nasi) 45%, #ddd 46% 60%, var(--nasi) 61%);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.5);
+  pointer-events: none;
+}
+.tray-button {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 45;
+}
+.tray-button[hidden] {
+  display: none;
+}
+
+/* Menu panel (§5.4) */
+.menu-app {
+  margin-top: 1.2rem;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+}
+.tab {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px 10px 0 0;
+  font-family: var(--font-chunky);
+  font-size: 0.95rem;
+  color: var(--nasi);
+  cursor: pointer;
+  /* Dim the board colour, not the label: inset shadow paints under the text. */
+  box-shadow: inset 0 0 0 100px rgb(0 0 0 / 0.5);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+.tab[data-protein='ayam'] {
+  background: var(--tab-ayam);
+}
+.tab[data-protein='talapia'] {
+  background: var(--tab-talapia);
+}
+.tab[data-protein='keli'] {
+  background: var(--tab-keli);
+}
+.tab[aria-selected='true'] {
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.35);
+}
+.chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  margin: 0.8rem 0;
+}
+.chip {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 2px solid rgb(255 255 255 / 0.2);
+  background: transparent;
+  color: var(--nasi);
+  font-family: var(--font-chunky);
+  cursor: pointer;
+}
+.chip[aria-checked='true'] {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--arang);
+}
+.set-picture {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #1a1410;
+}
+.set-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.set-picture.is-punch {
+  animation: punch 0.2s ease; /* fallback "GEPUK!" punch (§5.5) */
+}
+@keyframes punch {
+  50% {
+    transform: scale(1.04);
+  }
+}
+.set-name {
+  font-family: var(--font-chunky);
+  font-weight: 400;
+  font-size: 1.35rem;
+  margin: 0.8rem 0 0.1rem;
+}
+.set-addon {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.set-price {
+  font-family: var(--font-chunky);
+  font-size: 1.8rem;
+  color: var(--yellow);
+  margin: 0.2rem 0 0.6rem;
+}
+.set-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.qty-label {
+  font-size: 0.8rem;
+  opacity: 0.75;
+  margin-right: 0.25rem;
+}
+.qty-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 2px solid rgb(255 255 255 / 0.25);
+  background: transparent;
+  color: var(--nasi);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.qty-btn:disabled {
+  opacity: 0.35;
+}
+.qty-value {
+  min-width: 1.6rem;
+  text-align: center;
+  font-family: var(--font-chunky);
+  font-size: 1.2rem;
+}
+.add-btn {
+  flex: 1;
+}
+/* "Dah tak sabar…" chat bubble: bounces, jumps to Order. */
+.order-bubble {
+  position: relative;
+  align-self: flex-end;
+  display: inline-block;
+  margin: 1rem 0.4rem 0.6rem 0;
+  padding: 0.7rem 1.1rem;
+  background: #fffdf4;
+  color: var(--arang);
+  border: 3px solid var(--arang);
+  border-radius: 18px 18px 4px 18px;
+  font-family: var(--font-chunky);
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 4px 5px 0 var(--yellow);
+  animation: bubble-bounce 1.6s ease-in-out infinite;
+  transform-origin: 90% 100%;
+}
+.order-bubble::after {
+  content: ' →';
+  color: var(--comb);
+}
+/* Tail at the bottom-right corner. */
+.order-bubble::before {
+  content: '';
+  position: absolute;
+  right: -3px;
+  bottom: -14px;
+  border: 0 solid transparent;
+  border-width: 14px 0 0 16px;
+  border-top-color: var(--arang);
+}
+.order-bubble:hover,
+.order-bubble:focus-visible {
+  animation-play-state: paused;
+  background: var(--yellow);
+}
+@keyframes bubble-bounce {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  20% {
+    transform: translateY(-9px) scale(1.03);
+  }
+  38% {
+    transform: translateY(0) scale(0.98, 1.02);
+  }
+  46% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Side panel (wide landscape): the whole picker (tabs, chips, photo, name,
+   price, add, order bubble) fits in one viewport; the photo absorbs the
+   leftover height. Portrait screens stack instead (see "Stacked menu"). */
+@media (min-width: 769px) and (orientation: landscape) {
+  .section-menu {
+    padding-top: calc(var(--nav-h) + 1.25rem);
+    padding-bottom: 2rem;
+  }
+  .board {
+    padding: 1.25rem 1.5rem;
+  }
+  .board-fit {
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - var(--nav-h) - 1.25rem - 1rem - 2.5rem);
+    min-height: 34rem;
+  }
+  .board-fit .label {
+    margin-bottom: 0.3rem;
+  }
+  .board-fit h2.display {
+    font-size: clamp(2rem, 3.2vw, 2.9rem);
+  }
+  .board-fit .lede {
+    margin-top: 0.4rem;
+    font-size: 0.92rem;
+  }
+  .board-fit .menu-app {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.8rem;
+  }
+  .board-fit .tab,
+  .board-fit .chip {
+    min-height: 40px;
+  }
+  .board-fit .chips {
+    margin: 0.55rem 0;
+  }
+  .board-fit .set-card {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: minmax(0, 1fr) auto auto auto auto;
+    column-gap: 0.75rem;
+  }
+  .board-fit .set-picture {
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+    min-height: 0;
+    height: 100%;
+  }
+  .board-fit .set-name {
+    grid-area: 2 / 1;
+    margin: 0.55rem 0 0;
+    font-size: 1.2rem;
+  }
+  .board-fit .set-addon {
+    grid-area: 3 / 1;
+  }
+  .board-fit .set-price {
+    grid-area: 2 / 2 / 4 / 3;
+    align-self: center;
+    margin: 0.55rem 0 0;
+    font-size: 1.7rem;
+  }
+  .board-fit .included {
+    grid-column: 1 / -1;
+    margin: 0.35rem 0 0.55rem;
+    font-size: 0.8rem;
+  }
+  .board-fit .set-actions {
+    grid-column: 1 / -1;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  /* The − / + buttons carry aria-labels; the visible word costs a row. */
+  .board-fit .qty-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .board-fit .qty-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .board-fit .add-btn {
+    min-width: 0;
+    padding-inline: 0.9rem;
+    white-space: nowrap;
+  }
+}
+/* Short screens: drop the eyebrow and sub-line so the photo keeps its room. */
+@media (min-width: 769px) and (orientation: landscape) and (max-height: 780px) {
+  .board-fit .label,
+  .board-fit .lede {
+    display: none;
+  }
+  .board-fit h2.display {
+    font-size: 2.1rem;
+  }
+  .board-fit .included {
+    display: none;
+  }
+}
+
+.all-prices {
+  margin-top: 1.2rem;
+}
+.all-prices summary {
+  cursor: pointer;
+  font-family: var(--font-chunky);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+/* Stacked menu (narrow or portrait; STACKED_QUERY in core/tier.ts, §5.4).
+   The 3D Monster and counter top fill the top half; the board sits on the
+   stall front below and the whole picker fits there with no scrolling:
+   heading, tabs, all 8 sets, photo beside name + price, quantity + add.
+   Type is in em off one width-scaled size on .board, so it keeps its
+   proportion from a 360px phone to a 1024px portrait tablet. The order
+   bubble, full price table and fine print follow below the fold. */
+@media (max-width: 768px), (orientation: portrait) {
+  .section-menu {
+    --menu-top: 52svh; /* just under the counter top in the K0.mobile framing */
+    justify-content: center;
+    padding: var(--menu-top) clamp(0.6rem, 3vw, 2rem) 3rem;
+  }
+  .board {
+    /* rem, not em: the order bubble's offset below reuses it at another font size */
+    --pad: clamp(0.85rem, 0.5rem + 1.2vw, 1.25rem);
+    width: 100%;
+    max-width: 60rem;
+    padding: var(--pad) calc(var(--pad) + 0.15em);
+    font-size: clamp(1rem, 0.62rem + 1.5vw, 1.45rem);
+  }
+  .sticker {
+    font-size: 0.72em;
+  }
+  .board-fit {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* viewport below the board's top, minus a gap and the board padding */
+    height: calc(100svh - var(--menu-top) - 0.75rem - 2 * var(--pad));
+    min-height: 17.5em;
+    margin-bottom: 0.5em;
+  }
+  .board-fit .label,
+  .board-fit .lede,
+  .board-fit .included {
+    display: none;
+  }
+  .board-fit h2.display {
+    font-size: 1.85em;
+    -webkit-text-stroke-width: 1.5px;
+  }
+  .menu-app {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.45em;
+  }
+  .tab {
+    font-size: 0.92em;
+    min-height: max(42px, 2.5em);
+    line-height: 1.1;
+    padding: 0.2em 0.3em;
+  }
+  /* All 8 sets visible: 2 rows of 4, one row once there is room. */
+  .chips {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.35em;
+    margin: 0.45em 0 0.55em;
+  }
+  .chip {
+    font-size: 0.88em;
+    min-height: max(40px, 2.35em);
+  }
+  .set-card {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 44% minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    column-gap: 0.8em;
+  }
+  .set-picture {
+    grid-area: 1 / 1 / 5 / 2;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 0;
+    border-radius: 10px;
+  }
+  .set-name {
+    grid-area: 1 / 2;
+    margin: 0;
+    font-size: 1.2em;
+    line-height: 1.12;
+  }
+  .set-addon {
+    grid-area: 2 / 2;
+    margin-top: 0.2em;
+    font-size: 0.8em;
+  }
+  .set-price {
+    grid-area: 3 / 2;
+    margin: 0.15em 0 0;
+    font-size: 1.85em;
+    line-height: 1.1;
+  }
+  .set-actions {
+    grid-area: 5 / 1 / 6 / 3;
+    flex-wrap: nowrap;
+    gap: 0.45em;
+    margin-top: 0.6em;
+  }
+  /* The − / + buttons carry aria-labels; the visible word costs room. */
+  .qty-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .qty {
+    gap: 0.25em;
+  }
+  .qty-btn {
+    width: max(44px, 2.5em);
+    height: max(44px, 2.5em);
+    font-size: 1.15em;
+  }
+  .qty-value {
+    font-size: 1.15em;
+  }
+  .add-btn {
+    min-width: 0;
+    min-height: max(44px, 2.5em);
+    padding: 0.4em 0.8em;
+    font-size: 1em;
+  }
+  /* Top right of the screen, just under the nav, in the sky beside the
+     Monster (the menu stop lands the section exactly at the top). Offset from
+     the board-fit box back up to the section top: menu-top + board padding. */
+  .board-fit .order-bubble {
+    position: absolute;
+    top: calc(var(--nav-h) + 0.9rem - var(--menu-top) - var(--pad));
+    right: 0;
+    margin: 0;
+    max-width: min(15em, 52vw);
+    padding: 0.55em 0.9em;
+    font-size: 0.82em;
+    z-index: 3;
+  }
+  .all-prices summary {
+    font-size: 1.05em;
+  }
+}
+/* Wider portrait: one row of sets and the "included" line; from 900px the
+   photo runs the full card height with quantity/add in the column beside it. */
+@media (min-width: 600px) and (orientation: portrait) {
+  .chips {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .board-fit .included {
+    display: block;
+    grid-area: 4 / 2;
+    align-self: start;
+    margin: 0.5em 0 0;
+    font-size: 0.78em;
+  }
+}
+@media (min-width: 900px) and (orientation: portrait) {
+  .set-card {
+    grid-template-columns: 48% minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+  }
+  .set-picture {
+    grid-area: 1 / 1 / 7 / 2;
+  }
+  .set-actions {
+    grid-area: 6 / 2 / 7 / 3;
+    margin-top: 0;
+  }
+}
+/* Short phones: the heading goes (still read by screen readers) so the photo keeps room. */
+@media (max-width: 768px) and (max-height: 700px), (orientation: portrait) and (max-height: 700px) {
+  .section-menu {
+    --menu-top: 48svh;
+  }
+  .board-fit h2.display {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Order + Lokasi panels */
+.panel {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.order-app {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+.order-app .delivery {
+  grid-column: 1 / -1;
+}
+.tray-heading,
+.delivery h3,
+.loc-info h3 {
+  font-family: var(--font-chunky);
+  font-weight: 400;
+  color: var(--yellow);
+}
+.cart-lines {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cart-lines li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+.cart-total {
+  font-family: var(--font-chunky);
+  font-size: 1.4rem;
+  color: var(--yellow);
+}
+.link-btn {
+  background: none;
+  border: 0;
+  color: var(--berapi);
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 44px;
+  font: inherit;
+}
+.order-form .field {
+  margin: 0 0 1rem;
+  border: 0;
+  padding: 0;
+}
+.order-form label,
+.order-form legend {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+.order-form input[type='text'] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border: 2px solid rgb(255 255 255 / 0.2);
+  background: rgb(255 255 255 / 0.06);
+  color: var(--nasi);
+  font: 1rem var(--font-body);
+}
+.order-form input[aria-invalid='true'] {
+  border-color: var(--sambal);
+}
+.order-form .radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: 1.2rem;
+  min-height: 44px;
+  font-weight: 400;
+}
+.field-error {
+  color: #ff8a70;
+  font-weight: 600;
+  margin: 0.35rem 0 0;
+}
+.btn-wa {
+  width: 100%;
+}
+.delivery-links {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+a[aria-disabled='true'] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.lokasi-app {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+@media (max-width: 768px) {
+  .order-app,
+  .lokasi-app {
+    grid-template-columns: 1fr;
+  }
+}
+.address {
+  font-style: normal;
+  font-size: 1.1rem;
+  margin: 0.8rem 0;
+}
+.map-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.open-badge {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  font-weight: 700;
+  margin: 0;
+}
+.open-badge.is-open {
+  background: var(--tab-keli);
+}
+.hours th,
+.hours td {
+  text-align: left;
+  padding: 0.3rem 1.5rem 0.3rem 0;
+}
+.hours .is-today {
+  color: var(--yellow);
+}
+.map {
+  position: relative;
+  min-height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #16202f;
+}
+.map-art {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 55% 45%, var(--comb) 0 10px, transparent 11px),
+    repeating-linear-gradient(35deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(-55deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 60px);
+}
+.map .btn {
+  position: relative;
+}
+.map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.footer-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+/* Reduced motion (§8.2) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:hover {
+    transform: none;
+  }
+}
