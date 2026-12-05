@@ -12,8 +12,11 @@ import type { Cart, Selection } from '../order/cart';
 
 const WIDTHS = [480, 800, 1200] as const;
 
+/** URL of one food image size; ?v= changes with the files so a new photo is never hidden by cache. */
+const foodUrl = (set: MenuSet, w: number, ext: 'avif' | 'webp') => `${import.meta.env.BASE_URL}${set.image}-${w}.${ext}?v=${__FOOD_VERSION__}`;
+
 export function srcset(set: MenuSet, ext: 'avif' | 'webp'): string {
-  return WIDTHS.map((w) => `${import.meta.env.BASE_URL}${set.image}-${w}.${ext} ${w}w`).join(', ');
+  return WIDTHS.map((w) => `${foodUrl(set, w, ext)} ${w}w`).join(', ');
 }
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & Record<string, unknown> = {}, ...kids: (Node | string)[]) => {
@@ -88,7 +91,7 @@ export function mountMenuPanel(host: HTMLElement, sel: Selection, cart: Cart, to
     });
     avif.srcset = srcset(set, 'avif');
     webp.srcset = srcset(set, 'webp');
-    img.src = `${import.meta.env.BASE_URL}${set.image}-800.webp`;
+    img.src = foodUrl(set, 800, 'webp');
     img.alt = copy.menu.imageAlt(set.name);
     name.textContent = set.name;
     addon.textContent = set.addon ? `${copy.menu.setChip(set.code)} · ${copy.menu.addons[set.addon]}` : `${copy.menu.setChip(set.code)} · ${copy.menu.addonNone}`;
