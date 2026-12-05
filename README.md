@@ -12,7 +12,7 @@
 | M2 Hero + Transformation | Story, scrubbed rooster and Monster clips, reban debris, smoke swap, embers, Meter Pedas, shake. Reversal test passes 0–860vh. |
 | M3 Kampung + Dapur | Distance-driven walk, follow camera, statements, stall, fire, signboard logo, hand-off to K0. Footfall dust, cat, sarongs and headband are not built yet. |
 | M4 Monster Kitchen | Director, all sequences, rapid clicks, FX, menu panel (desktop and mobile). `qa:kitchen` passes. |
-| M5 Order + Lokasi | Cart, WhatsApp builder, delivery links, hours with KL-time badge, click-to-load map, JSON-LD |
+| M5 Order + Lokasi | Cart, WhatsApp builder, delivery links, hours with KL-time badge, embedded map (shown by default), JSON-LD |
 | M6 Tiers + Mobile | Tier guess, runtime monitor, mobile framing, reduced motion. **Still needs a test on a real budget Android.** |
 | M7 Fallback + Stills | Still capture, static journey, Mode ringan, no-JS menu and WhatsApp link, context-loss fallback |
 | M8 Content + Polish | **Needs the owner:** §13 details, copy sign-off, real food photos. `build:release` blocks launch until the details are filled in. |
@@ -28,6 +28,7 @@ npm run build:release     # build + fail on any {{PLACEHOLDER}} or unapproved cl
 
 npm run assets:download   # fetch §9.9/§9.10 images and raw models (skips existing)
 npm run assets:food       # art/food/*.png → public/food/*-{480,800,1200}.{avif,webp}
+npm run assets:photos     # Images/*.jpeg → art/food/ayam-*.png (real photos), then assets:food
 npm run assets:brand      # logo cutout → nav logo, favicons, signboard texture
 npm run assets:models     # art/3d/export/*.glb → public/models + public/anims (Meshopt + quantize)
 npm run assets:stills     # (dev server running) scene stills + OG image from the 3D build

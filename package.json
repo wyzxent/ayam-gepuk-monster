@@ -11,6 +11,7 @@
     "test": "vitest run",
     "assets:download": "bash download-assets.sh",
     "assets:food": "node scripts/optimize-food.mjs",
+    "assets:photos": "node scripts/import-food-photos.mjs && node scripts/optimize-food.mjs",
     "build:release": "npm run build && node scripts/check-placeholders.mjs",
     "assets:brand": "node scripts/brand.mjs",
     "assets:stills": "node scripts/capture-stills.mjs",

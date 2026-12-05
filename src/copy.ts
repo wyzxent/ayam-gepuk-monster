@@ -196,7 +196,6 @@ export const copy = {
     h2: 'Cari Monster di Kemaman.',
     waze: 'Buka di Waze',
     googleMaps: 'Buka di Google Maps',
-    loadMap: 'Muat peta',
     hoursHeading: 'Waktu operasi',
     open: 'Buka sekarang',
     closed: (day: string, time: string) => `Dah tutup · Buka semula ${day} ${time}`,

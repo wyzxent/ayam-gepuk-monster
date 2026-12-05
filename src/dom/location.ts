@@ -1,7 +1,7 @@
 /**
- * Lokasi (SPEC §6.9, A15): address, Waze / Google Maps links, click-to-load
- * map (Google gets no request until the visitor asks), hours table, and the
- * open/closed badge in Malaysia time.
+ * Lokasi (SPEC §6.9): address, Waze / Google Maps links, embedded map
+ * (shown by default, lazy-loaded as the section nears the viewport), hours
+ * table, and the open/closed badge in Malaysia time.
  */
 import { copy } from '../copy';
 import { business } from '../data/business';
@@ -37,13 +37,7 @@ export function mountLocation(host: HTMLElement): void {
     h('a', { className: 'btn btn-chat', href: whatsappUrl(business.whatsappNumber), target: '_blank', rel: 'noopener' }, copy.location.chat),
   );
 
-  const load = h('button', { type: 'button', className: 'btn btn-primary' }, copy.location.loadMap);
-  const map = h('div', { className: 'map' }, h('div', { className: 'map-art', 'aria-hidden': 'true' }), load);
-  load.addEventListener('click', () => {
-    const frame = h('iframe', { title: copy.location.mapTitle, src: links.embed, loading: 'lazy', referrerPolicy: 'no-referrer-when-downgrade' });
-    map.replaceChildren(frame);
-    frame.focus();
-  });
+  const map = h('div', { className: 'map' }, h('iframe', { title: copy.location.mapTitle, src: links.embed, loading: 'lazy', referrerPolicy: 'no-referrer-when-downgrade' }));
 
   const hours = business.hours;
   const table = h('table', { className: 'hours' });

@@ -36,8 +36,8 @@ export const business = {
     [], // Jumaat: tutup
     [{ open: 11 * 60, close: 17 * 60 }], // Sabtu
   ] as WeeklyHours | null,
-  grabFoodUrl: '{{GRABFOOD_URL}}',
-  foodpandaUrl: '{{FOODPANDA_URL}}',
+  grabFoodUrl: 'https://r.grab.com/o/6v2A7rQ3',
+  foodpandaUrl: 'https://foodpanda.go.link/jiJk3',
   social: {
     tiktok: '{{SOCIAL_LINKS}}',
     instagram: '{{SOCIAL_LINKS}}',
