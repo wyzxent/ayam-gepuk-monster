@@ -6,7 +6,7 @@
 //
 // Only sets with a photo are replaced; the rest (Ayam D, all Talapia and Keli) keep their
 // generated images. The generated PNG a photo replaces is kept once in art/food/generated/.
-// Portrait photos are fitted whole over a blurred fill rather than cropped, so the plate stays in frame.
+// Portrait photos are turned 90° to landscape (they are overhead shots), so the whole plate fills the 4:3 card.
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
@@ -37,15 +37,10 @@ for (const [id, file] of Object.entries(PHOTOS)) {
   const backup = join(BACKUP, `${id}.png`);
   if (existsSync(out) && !existsSync(backup)) copyFileSync(out, backup);
 
-  const photo = sharp(src).rotate(); // honour EXIF orientation
-  const { width, height } = await photo.metadata();
-  const landscape = width / height >= 1.2;
-  if (landscape) {
-    await photo.resize(W, H, { fit: 'cover' }).png().toFile(out);
-  } else {
-    const fill = await sharp(src).rotate().resize(W, H, { fit: 'cover' }).blur(40).modulate({ brightness: 0.7 }).toBuffer();
-    const fg = await sharp(src).rotate().resize(W, H, { fit: 'inside' }).toBuffer();
-    await sharp(fill).composite([{ input: fg, gravity: 'centre' }]).png().toFile(out);
-  }
-  console.log(`${file} → ${out}${landscape ? '' : ' (fitted)'}`);
+  const { width, height } = await sharp(src).rotate().metadata(); // honour EXIF orientation
+  const landscape = width >= height;
+  // Overhead shots, so a quarter turn reads naturally and keeps the whole plate in a landscape frame.
+  const photo = sharp(src).rotate().rotate(landscape ? 0 : 90);
+  await photo.resize(W, H, { fit: 'cover' }).png().toFile(out);
+  console.log(`${file} → ${out}${landscape ? '' : ' (rotated)'}`);
 }
