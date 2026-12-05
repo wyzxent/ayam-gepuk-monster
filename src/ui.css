@@ -897,6 +897,27 @@
   gap: 0.75rem;
   flex-wrap: wrap;
 }
+/* Delivery apps in their own brand colours, white logo + label. */
+.btn-delivery {
+  gap: 0.55rem;
+  color: #fff;
+  border: 0;
+  box-shadow: 0 3px 0 var(--arang);
+}
+.btn-delivery:hover {
+  filter: brightness(1.08);
+}
+.btn-logo {
+  width: auto;
+  height: 22px;
+  flex: none;
+}
+.btn-grab {
+  background: #00b14f;
+}
+.btn-foodpanda {
+  background: #d70f64;
+}
 a[aria-disabled='true'] {
   opacity: 0.45;
   pointer-events: none;

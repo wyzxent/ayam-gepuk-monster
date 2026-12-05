@@ -26,6 +26,8 @@ Site by WYZX. Logo and brand © Ayam Gepuk Monster.
   terms in `licenses/` with the date (SPEC §9.7 step 6).
 - Stand-in 3D geometry, sky, fireflies, embers, kitchen effects: own code.
 - Scene stills and the share image: rendered from this site's 3D scene.
+- GrabFood and foodpanda logos on the delivery buttons: [Simple Icons](https://simpleicons.org) (CC0).
+  The marks are trademarks of Grab and Delivery Hero; used only to link to this stall's own store pages.
 
 ## Sound
 

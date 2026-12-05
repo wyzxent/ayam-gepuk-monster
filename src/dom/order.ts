@@ -45,8 +45,9 @@ export function mountOrder(host: HTMLElement, cart: Cart, toast: (msg: string) =
     h('p', { className: 'fine' }, copy.order.helper),
   );
 
-  const link = (href: string, label: string) => {
-    const a = h('a', { className: 'btn btn-secondary', href, target: '_blank', rel: 'noopener' }, label);
+  const link = (href: string, label: string, brand: 'grab' | 'foodpanda') => {
+    const logo = h('img', { className: 'btn-logo', src: `${import.meta.env.BASE_URL}brand/delivery/${brand}.svg`, alt: '', width: brand === 'grab' ? 56 : 22, height: 22 });
+    const a = h('a', { className: `btn btn-delivery btn-${brand}`, href, target: '_blank', rel: 'noopener' }, logo, label);
     if (isPlaceholder(href)) a.setAttribute('aria-disabled', 'true');
     return a;
   };
@@ -54,7 +55,7 @@ export function mountOrder(host: HTMLElement, cart: Cart, toast: (msg: string) =
     'div',
     { className: 'delivery' },
     h('h3', {}, copy.order.deliveryHeading),
-    h('div', { className: 'delivery-links' }, link(business.grabFoodUrl, copy.order.grabFood), link(business.foodpandaUrl, copy.order.foodpanda)),
+    h('div', { className: 'delivery-links' }, link(business.grabFoodUrl, copy.order.grabFood, 'grab'), link(business.foodpandaUrl, copy.order.foodpanda, 'foodpanda')),
   );
 
   host.replaceChildren(
